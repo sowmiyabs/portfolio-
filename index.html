@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sowmiya B | Portfolio</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: #0f172a;
+  color: #fff;
+  scroll-behavior: smooth;
+}
+
+/* HEADER */
+header {
+  text-align: center;
+  padding: 80px 20px;
+  background: linear-gradient(135deg, #1e293b, #0f172a);
+}
+
+header h1 {
+  font-size: 45px;
+  animation: fadeDown 1s ease;
+}
+
+.typing {
+  color: #38bdf8;
+  font-size: 22px;
+  margin: 10px 0;
+}
+
+/* CONTAINER */
+.container {
+  width: 90%;
+  max-width: 1000px;
+  margin: auto;
+  padding: 40px 0;
+}
+
+/* SECTION ANIMATION */
+section {
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 0.6s ease;
+}
+
+section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* HEADINGS */
+h2 {
+  border-bottom: 2px solid #38bdf8;
+  padding-bottom: 10px;
+}
+
+/* SKILLS */
+.skills span {
+  display: inline-block;
+  background: #1e293b;
+  padding: 10px 15px;
+  margin: 5px;
+  border-radius: 5px;
+  transition: 0.3s;
+}
+
+.skills span:hover {
+  background: #38bdf8;
+  color: #000;
+  transform: scale(1.1);
+}
+
+/* PROJECT CARD */
+.project {
+  background: #1e293b;
+  padding: 20px;
+  border-radius: 10px;
+  margin-top: 15px;
+  transition: 0.3s;
+}
+
+.project:hover {
+  transform: translateY(-10px) scale(1.02);
+}
+
+/* LINKS */
+a {
+  color: #38bdf8;
+  text-decoration: none;
+}
+
+/* BUTTON */
+button {
+  padding: 10px 15px;
+  border: none;
+  background: #38bdf8;
+  color: #000;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  background: #0ea5e9;
+  transform: scale(1.1);
+}
+
+/* FOOTER */
+footer {
+  text-align: center;
+  padding: 20px;
+  background: #020617;
+}
+
+/* ANIMATION */
+@keyframes fadeDown {
+  from {opacity:0; transform: translateY(-30px);}
+  to {opacity:1; transform: translateY(0);}
+}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <h1>Sowmiya B</h1>
+  <div class="typing" id="typing"></div>
+  <p>📧 Sowmiyab001@gmail.com | 📞 9962396628</p>
+  <p>
+    <a href="https://www.linkedin.com/in/sowmiya-bs-140542211" target="_blank">LinkedIn</a> |
+    <a href="https://github.com/sowmiyabs" target="_blank">GitHub</a>
+  </p>
+</header>
+
+<div class="container">
+
+<section>
+<h2>About Me</h2>
+<p>
+Full Stack Developer with hands-on training from GUVI’s IIT-M Pravartak program.
+Skilled in React.js, Node.js, and MongoDB. Previously worked as a Talent Acquisition Specialist
+with 1.6 years of experience in IT and engineering hiring. Passionate about building scalable web applications.
+</p>
+</section>
+
+<section>
+<h2>Skills</h2>
+<div class="skills">
+<span>HTML5</span><span>CSS3</span><span>JavaScript</span>
+<span>React.js</span><span>Bootstrap</span>
+<span>Node.js</span><span>Express.js</span>
+<span>MongoDB</span><span>Git</span><span>REST APIs</span>
+</div>
+</section>
+
+<section>
+<h2>Projects</h2>
+<div class="project">
+<h3>Social Media Platform</h3>
+<p>
+Developed a full-featured social media platform with authentication, posts, comments,
+likes, stories, and friend requests.
+</p>
+<p><strong>Tech:</strong> React.js, Node.js, Express.js, MongoDB</p>
+<button onclick="showAlert()">View Project</button>
+</div>
+</section>
+
+<section>
+<h2>Experience</h2>
+<p><strong>Talent Acquisition Specialist</strong><br>
+Onward Technologies Limited (Feb 2024 – Aug 2025)</p>
+<ul>
+<li>Handled end-to-end IT & engineering hiring</li>
+<li>Sourced candidates via LinkedIn & job portals</li>
+<li>Worked with Caterpillar Inc.</li>
+</ul>
+</section>
+
+<section>
+<h2>Education</h2>
+<p><strong>MBA – HR</strong> (2023)</p>
+<p><strong>BCA</strong> (2021)</p>
+</section>
+
+<section>
+<h2>Achievements</h2>
+<ul>
+<li>2nd Rank in Tamil (10th Grade)</li>
+<li>2nd Prize – Sports Day</li>
+<li>Best Performance – International Conference</li>
+<li>Appreciation – National Conference</li>
+</ul>
+</section>
+
+<section>
+<h2>Contact</h2>
+<p>Email: Sowmiyab001@gmail.com</p>
+<p>Phone: 9962396628</p>
+</section>
+
+</div>
+
+<footer>
+<p>© 2026 Sowmiya B</p>
+</footer>
+
+<script>
+
+/* TYPING EFFECT */
+const text = "Full Stack Developer";
+let i = 0;
+
+function typingEffect() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(typingEffect, 80);
+  }
+}
+typingEffect();
+
+/* SCROLL ANIMATION */
+const sections = document.querySelectorAll("section");
+
+window.addEventListener("scroll", () => {
+  sections.forEach(sec => {
+    const top = sec.getBoundingClientRect().top;
+    if (top < window.innerHeight - 100) {
+      sec.classList.add("show");
+    }
+  });
+});
+
+/* BUTTON */
+function showAlert() {
+  alert("Add your GitHub / Live project link here!");
+}
+
+</script>
+
+</body>
+</html>
